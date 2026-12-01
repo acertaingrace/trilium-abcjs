@@ -1,6 +1,6 @@
 # Trilium ABCJS
 
-Example of using the [abcjs library](https://docs.abcjs.net/) in Trilium. The following uses the ```abcjs-basic```, which can be found [here](https://docs.abcjs.net/overview/getting-started.html). If you imported both zip files, you could delete one version of the minimised library and clone it.
+Example of using the [abcjs library](https://docs.abcjs.net/) in Trilium. The following uses the ```abcjs-basic```, which can be found [here](https://docs.abcjs.net/overview/getting-started.html). If you imported multiple zip files, you could delete one version of the minimised library and clone it.
 
 ## File Render
 Uses a Render Note to render a html file that includes abc snippets in divs with ```class = 'abc_file'```.
@@ -70,25 +70,26 @@ An option is to include the rendered notes into text notes. This works using the
 | abcjs.svg | ```#template #originalFileName=abcjs.svg``` |
 | save.abc | ```#abcSave``` |
 
-* If you are also using trilium-drawio, you need to edit drawio.js to prevent conflicts
-
-```javascript
-if (note.mime != "image/svg+xml" || id_svg_dict[noteId].indexOf("mxfile") < 0) { return; }
-
-// add the below line to limit trilium-drawio to that particular template file
-if (!(note.hasLabel("originalFileName")) || note.getLabel("originalFileName").value != "drawio.svg"){return;}
-// ^^^ add above line to only use drawio svg files ^^^
-
-// alternatively, use below to exclude abcjs svg files from being targeted by trilium-drawio
-if (!(note.hasLabel("originalFileName")) || note.getLabel("originalFileName").value == "abcjs.svg"){return;}
-// ^^^ add above line to exclude abcjs svg files ^^^
-
-setTimeout(function () {
-    if ($("div.component.note-split:not(.hidden-ext) .note-detail-image-wrapper div.iframe-drawio").length > 0) { return; };//When switching tabs, if the iframe is already loaded, return
-```
+* Before you needed to edit drawio.js if you were also using trilium-drawio but it's fine now
 * svg is saved with a fixed colour (set by your theme's 'main-text-color')
     * I think it can be overridden by css ([x](https://docs.abcjs.net/visual/render-abc-options.html#foregroundcolor)) but I haven't tried it
-    * Or just set the colour in the js script
+    * If you want to change the colour, set it in abcjs_editor_mermaidesque.js
+
+```javascript
+// use abcjs's Editor
+const editor = new abcjs.Editor("invisibleText", {
+    canvas_id: "paper", 
+    warnings_id:"warnings",
+    abcjsParams: {
+        responsive: 'resize',
+        foregroundColor: mainTextColour,    // change this to desired colour
+    }
+});
+editor.fireChanged();
+```
+
+* Highlighting doesn't work until you have viewed the highlight.min.js note
+    * This occurs every time you reload or leave Trilium
 
 ## TODO:
 *\[Migrated to GitHub issue tracker\]*
