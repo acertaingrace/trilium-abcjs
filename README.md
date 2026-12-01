@@ -28,7 +28,7 @@ Adapted the [trilium-drawio](https://github.com/SiriusXT/trilium-drawio) plugin 
 Uses the live editor above as an overlay.
 
 ![svg editor](./img/svg_editor.gif)
-*Click the svg image to access live editor which saves to the svg image & a text file*
+*Click the edit button to access live editor which saves to the svg image & a text file*
 
 ## Installation & Usage
 
@@ -88,8 +88,9 @@ const editor = new abcjs.Editor("invisibleText", {
 editor.fireChanged();
 ```
 
-* Highlighting doesn't work until you have viewed the highlight.min.js note
+* Syntax highlighting doesn't work until you have viewed the highlight.min.js note
     * This occurs every time you reload or leave Trilium
+* The highlighting theme is set by your Trilium settings: ```Text Notes -> Code Blocks -> Color Scheme```
 
 ## TODO:
 *\[Migrated to GitHub issue tracker\]*
